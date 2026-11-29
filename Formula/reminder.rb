@@ -1,18 +1,16 @@
 class Reminder < Formula
   desc "Native Apple Reminders CLI and MCP server"
   homepage "https://github.com/astrosheep-zero/reminders-cli"
-  url "https://github.com/astrosheep-zero/reminders-cli/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "f69a25614b92e0a33bb95910efed8a523da5472dabcccfc6ecf4831e57048084"
+  url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.3.0/reminder-0.3.0-arm64-macos.tar.gz"
+  version "0.3.0"
+  sha256 "4adc79e6dcd6bb80bc056e1e6e98dda540c4921ff0e69df196604b530fccea1b"
   license "MIT"
 
   depends_on arch: :arm64
   depends_on macos: :tahoe
-  allow_network_access! :build
 
   def install
-    ENV["SIGNING_IDENTITY"] = "-"
-    system "bash", "scripts/build-app.sh", "--disable-sandbox"
-    libexec.install "dist/Reminder.app"
+    libexec.install "Reminder.app"
     bin.write_exec_script libexec/"Reminder.app/Contents/MacOS/reminder"
   end
 
@@ -20,15 +18,21 @@ class Reminder < Formula
     <<~EOS
       Run `reminder setup` yourself to request Reminders full access.
       MCP clients should run `#{opt_bin}/reminder mcp`.
-      This source build uses ad-hoc signing; upgrades may require authorization again.
+      This prebuilt bundle uses ad-hoc signing (not notarized); macOS may require Privacy & Security approval, and upgrades may require running `reminder setup` again.
       Private ReminderKit APIs require macOS 26+ and may change between OS releases.
     EOS
   end
 
   test do
-    output = JSON.parse(shell_output("#{bin}/reminder --help --json"))
-    assert_equal "ok", output.fetch("status")
-    assert_match "reminder", output.fetch("result").fetch("help")
+    version_out = JSON.parse(shell_output("#{bin}/reminder --version --json"))
+    assert_equal "ok", version_out.fetch("status")
+    assert_equal version.to_s, version_out.fetch("result").fetch("version")
+
+    help_out = JSON.parse(shell_output("#{bin}/reminder add --help --json"))
+    assert_equal "ok", help_out.fetch("status")
+    assert_equal "add", help_out.fetch("result").fetch("tool")
+    assert_equal "object", help_out.fetch("result").fetch("inputSchema").fetch("type")
+
     system "/usr/bin/codesign", "--verify", "--strict", libexec/"Reminder.app"
   end
 end
