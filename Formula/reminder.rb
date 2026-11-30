@@ -1,9 +1,9 @@
 class Reminder < Formula
   desc "Native Apple Reminders CLI and MCP server"
   homepage "https://github.com/astrosheep-zero/reminders-cli"
-  url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.5.0/reminders-cli-v0.5.0.tar.gz"
-  version "0.5.0"
-  sha256 "779738ef98260edbacacd9d8b75b1c5a94c06f61121512b4d4f1475359782d54"
+  url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.5.1/reminders-cli-v0.5.1.tar.gz"
+  version "0.5.1"
+  sha256 "04b22a509c72bd80553c0849d4437b1d53f011426c86df79cfcaf71d20ed7e48"
   license "MIT"
 
   depends_on arch: :arm64
