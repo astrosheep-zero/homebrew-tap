@@ -14,6 +14,10 @@ class Reminder < Formula
     bin.write_exec_script libexec/"RemindersBridge.app/Contents/MacOS/reminder"
   end
 
+  def post_install
+    system bin/"reminder", "setup"
+  end
+
   def caveats
     <<~EOS
       Run `reminder setup` yourself to request Reminders full access.
