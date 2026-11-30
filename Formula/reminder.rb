@@ -1,17 +1,17 @@
 class Reminder < Formula
   desc "Native Apple Reminders CLI and MCP server"
   homepage "https://github.com/astrosheep-zero/reminders-cli"
-  url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.3.0/reminder-0.3.0-arm64-macos.tar.gz"
-  version "0.3.0"
-  sha256 "4adc79e6dcd6bb80bc056e1e6e98dda540c4921ff0e69df196604b530fccea1b"
+  url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.5.0/reminders-cli-v0.5.0.tar.gz"
+  version "0.5.0"
+  sha256 "779738ef98260edbacacd9d8b75b1c5a94c06f61121512b4d4f1475359782d54"
   license "MIT"
 
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
   def install
-    libexec.install "Reminder.app"
-    bin.write_exec_script libexec/"Reminder.app/Contents/MacOS/reminder"
+    libexec.install "RemindersBridge.app"
+    bin.write_exec_script libexec/"RemindersBridge.app/Contents/MacOS/reminder"
   end
 
   def caveats
@@ -33,6 +33,6 @@ class Reminder < Formula
     assert_equal "add", help_out.fetch("result").fetch("tool")
     assert_equal "object", help_out.fetch("result").fetch("inputSchema").fetch("type")
 
-    system "/usr/bin/codesign", "--verify", "--strict", libexec/"Reminder.app"
+    system "/usr/bin/codesign", "--verify", "--strict", libexec/"RemindersBridge.app"
   end
 end
