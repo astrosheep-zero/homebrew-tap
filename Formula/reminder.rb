@@ -2,7 +2,6 @@ class Reminder < Formula
   desc "Native Apple Reminders CLI for AI agents"
   homepage "https://github.com/astrosheep-zero/reminders-cli"
   url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.5.2/reminders-cli-v0.5.2.tar.gz"
-  version "0.5.2"
   sha256 "4f1e58aa4098a0b439a6e9f556eba1b262d2ecc99f819d9a2633ee8bea614e4b"
   license "MIT"
 
