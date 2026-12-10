@@ -30,8 +30,8 @@ class Reminder < Formula
 
     help_out = JSON.parse(shell_output("#{bin}/reminder add --help --json"))
     assert_equal "ok", help_out.fetch("status")
-    assert_equal "add", help_out.fetch("result").fetch("tool")
-    assert_equal "object", help_out.fetch("result").fetch("inputSchema").fetch("type")
+    assert_equal "add", help_out.fetch("result").fetch("command")
+    assert_match "Usage: reminder add", help_out.fetch("result").fetch("help")
 
     system "/usr/bin/codesign", "--verify", "--strict", libexec/"RemindersBridge.app"
   end
