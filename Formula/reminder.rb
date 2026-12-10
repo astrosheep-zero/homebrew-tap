@@ -1,9 +1,9 @@
 class Reminder < Formula
   desc "Native Apple Reminders CLI and MCP server"
   homepage "https://github.com/astrosheep-zero/reminders-cli"
-  url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.5.1/reminders-cli-v0.5.1.tar.gz"
-  version "0.5.1"
-  sha256 "04b22a509c72bd80553c0849d4437b1d53f011426c86df79cfcaf71d20ed7e48"
+  url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.5.2/reminders-cli-v0.5.2.tar.gz"
+  version "0.5.2"
+  sha256 "4f1e58aa4098a0b439a6e9f556eba1b262d2ecc99f819d9a2633ee8bea614e4b"
   license "MIT"
 
   depends_on arch: :arm64
@@ -16,9 +16,9 @@ class Reminder < Formula
 
   def caveats
     <<~EOS
-      Run `reminder setup` yourself to request Reminders full access.
+      The first Reminders command asks macOS for access; click Allow in the dialog.
       MCP clients should run `#{opt_bin}/reminder mcp`.
-      This prebuilt bundle uses ad-hoc signing (not notarized); macOS may require Privacy & Security approval, and upgrades may require running `reminder setup` again.
+      This prebuilt bundle uses ad-hoc signing (not notarized); macOS may require Privacy & Security approval, and upgrades may ask for access again.
       Private ReminderKit APIs require macOS 26+ and may change between OS releases.
     EOS
   end
