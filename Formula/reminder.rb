@@ -1,5 +1,5 @@
 class Reminder < Formula
-  desc "Native Apple Reminders CLI and MCP server"
+  desc "Native Apple Reminders CLI for AI agents"
   homepage "https://github.com/astrosheep-zero/reminders-cli"
   url "https://github.com/astrosheep-zero/reminders-cli/releases/download/v0.5.2/reminders-cli-v0.5.2.tar.gz"
   version "0.5.2"
@@ -17,7 +17,6 @@ class Reminder < Formula
   def caveats
     <<~EOS
       The first Reminders command asks macOS for access; click Allow in the dialog.
-      MCP clients should run `#{opt_bin}/reminder mcp`.
       This prebuilt bundle uses ad-hoc signing (not notarized); macOS may require Privacy & Security approval, and upgrades may ask for access again.
       Private ReminderKit APIs require macOS 26+ and may change between OS releases.
     EOS
